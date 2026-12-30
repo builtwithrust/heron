@@ -66,6 +66,12 @@ Updates itself from its GitHub releases (About, in the title bar): checks every 
 
 Source and releases: https://github.com/builtwithrust/heron
 
+## Releases
+
+Download the newest from [Releases](https://github.com/builtwithrust/heron/releases/latest): unpack the zip into a folder of its own and start `heron.exe`.
+
+Releases are made by the workflow in `.github/workflows/build.yml`, not by hand: it runs the tests, builds the exe, zips and signs it (`scripts/package.py`), and publishes it when the version in `Cargo.toml` has no release yet.
+
 ## License
 
 MIT
