@@ -1,0 +1,13 @@
+[package]
+name = "heron-alerting"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Alert states for Heron"
+
+[dependencies]
+heron-core.workspace = true
+chrono.workspace = true
+serde.workspace = true
+anyhow.workspace = true
+tracing.workspace = true

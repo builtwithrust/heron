@@ -1,0 +1,23 @@
+# Rust / Cargo
+/target/
+**/target/
+
+# Tauri / Node
+tauri-app/node_modules/
+tauri-app/src-tauri/gen/
+
+# Portable runtime data
+dist/*.exe
+dist/*.db
+dist/*.db-wal
+dist/*.db-shm
+dist/*.json
+dist/portable
+dist/installed
+dist/backups/
+dist/mibs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,18 @@
+[package]
+name = "heron-snmp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Async SNMP v1/v2c/v3 polling engine, walk, discovery, and trap listener for Heron"
+
+[dependencies]
+heron-core.workspace = true
+heron-storage.workspace = true
+heron-mib.workspace = true
+chrono.workspace = true
+parking_lot.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+snmp2 = { version = "0.5", default-features = false, features = ["tokio", "crypto-rust", "heap_buffers"] }

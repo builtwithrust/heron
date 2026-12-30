@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="slate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fb0d8"/>
+      <stop offset="1" stop-color="#4d6f9c"/>
+    </linearGradient>
+    <clipPath id="sq"><rect x="0" y="0" width="1024" height="1024" rx="0"/></clipPath>
+    <filter id="edge" x="-10%" y="-10%" width="120%" height="120%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="11" result="d"/>
+      <feFlood flood-color="#1c2a3d" flood-opacity="0.9"/>
+      <feComposite in2="d" operator="in" result="o"/>
+      <feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#edge)">
+    <!-- shoulders / folded wing -->
+    <path d="M60 1000 C 60 820, 200 720, 360 720 C 470 720, 540 800, 560 1000 Z" fill="url(#slate)"/>
+    <path d="M140 900 C 220 820, 320 790, 420 800" stroke="#c2d4ea" stroke-width="18" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <path d="M120 980 C 210 900, 320 870, 440 880" stroke="#c2d4ea" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- S-curved neck -->
+    <path d="M330 760 C 300 640, 420 590, 440 500 C 455 430, 420 390, 470 330
+             L 640 340 C 610 420, 640 480, 610 570 C 580 670, 470 700, 500 790 Z" fill="#eef3f8"/>
+    <!-- grey back of the neck -->
+    <path d="M330 760 C 300 640, 420 590, 440 500 C 455 430, 420 390, 470 330
+             L 520 335 C 490 400, 520 450, 500 530 C 480 620, 380 660, 400 770 Z" fill="url(#slate)"/>
+    <!-- dark streaks down the front of the neck -->
+    <path d="M590 430 L 570 520 M560 560 L 530 640 M510 680 L 490 740" stroke="#2b3a52" stroke-width="16" stroke-linecap="round"/>
+
+    <!-- head -->
+    <ellipse cx="580" cy="300" rx="128" ry="100" fill="#eef3f8"/>
+    <!-- black crest stripe and plume -->
+    <path d="M520 235 C 580 200, 660 205, 705 250 C 650 240, 590 245, 540 270 Z" fill="#1f2937"/>
+    <path d="M545 245 C 450 200, 330 205, 200 245 C 320 245, 440 265, 540 285 Z" fill="#1f2937"/>
+
+    <!-- long yellow beak -->
+    <path d="M680 275 L 990 320 L 680 345 Z" fill="#f2b134"/>
+    <path d="M690 312 L 960 320" stroke="#b9801b" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- eye -->
+    <circle cx="640" cy="292" r="26" fill="#ffd84d"/>
+    <circle cx="644" cy="292" r="13" fill="#111"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+[package]
+name = "heron-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "SQLite persistence, portable config, and credential encryption for Heron"
+
+[dependencies]
+heron-core.workspace = true
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+parking_lot.workspace = true
+tokio.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security_Cryptography",
+    "Win32_System_Memory",
+] }
