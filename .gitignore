@@ -21,3 +21,9 @@ dist/mibs/
 .DS_Store
 Thumbs.db
 *.log
+
+# What the release is packed from
+/dist/
+
+# Python
+__pycache__/
