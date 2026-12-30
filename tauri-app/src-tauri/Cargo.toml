@@ -1,0 +1,48 @@
+# Standalone package — do not join the parent parent workspace.
+[workspace]
+
+[package]
+name = "heron-tauri"
+version = "0.0.1"
+description = "Heron desktop UI (Tauri)"
+edition = "2021"
+authors = ["builtwithrust@gmail.com"]
+repository = "https://github.com/builtwithrust/heron"
+publish = false
+
+[lib]
+name = "heron_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "heron"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+heron-core = { path = "../../core" }
+heron-storage = { path = "../../storage" }
+app-update = { path = "../../update" }
+heron-snmp = { path = "../../snmp" }
+heron-mib = { path = "../../mib" }
+heron-alerting = { path = "../../alerting" }
+
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+parking_lot = "0.12"
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "sync", "time", "macros"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std", "ansi"] }
+open = "5"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "z"
+strip = true

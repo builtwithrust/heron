@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = ["core", "storage", "snmp", "mib", "alerting", "update"]
+default-members = ["core", "storage", "snmp", "mib", "alerting", "update"]
+# Tauri keeps its own nested [workspace] so the CLI can manage frontend + Rust together.
+exclude = ["tauri-app/src-tauri"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+heron-core = { path = "core" }
+heron-storage = { path = "storage" }
+heron-snmp = { path = "snmp" }
+heron-mib = { path = "mib" }
+heron-alerting = { path = "alerting" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+anyhow = "1"
+parking_lot = "0.12"
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "sync", "time", "macros", "net"] }
+tracing = "0.1"
+rusqlite = { version = "0.41", features = ["bundled", "backup"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false

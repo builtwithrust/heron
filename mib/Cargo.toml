@@ -1,0 +1,10 @@
+[package]
+name = "heron-mib"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Names for a few standard SNMP OIDs for Heron"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
